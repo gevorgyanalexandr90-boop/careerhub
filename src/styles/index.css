@@ -1,0 +1,393 @@
+@import 'tailwindcss' source('..');
+@import '@fontsource-variable/mona-sans/wdth.css';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-sans:
+    'Mona Sans Variable', 'Mona Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-navy-50: #f1f4fa;
+  --color-navy-100: #dfe6f2;
+  --color-navy-200: #bcc8df;
+  --color-navy-300: #8fa0c3;
+  --color-navy-400: #6379a6;
+  --color-navy-500: #43588a;
+  --color-navy-600: #2d4176;
+  --color-navy-700: #1d3063;
+  --color-navy-800: #132450;
+  --color-navy-900: #0b1a3e;
+  --color-navy-950: #07122d;
+
+  --color-electric-50: #eef3ff;
+  --color-electric-100: #dce6ff;
+  --color-electric-200: #bacdff;
+  --color-electric-300: #8badff;
+  --color-electric-400: #5285ff;
+  --color-electric-500: #2463ff;
+  --color-electric-600: #1450f5;
+  --color-electric-700: #0c3dcc;
+  --color-electric-800: #0d349f;
+
+  --color-mist-50: #fafbfc;
+  --color-mist-100: #f4f5f7;
+  --color-mist-200: #e9ebef;
+  --color-mist-300: #d9dce3;
+  --color-mist-400: #b3b9c6;
+  --color-mist-500: #676f84;
+  --color-mist-600: #596178;
+  --color-mist-700: #40475c;
+
+  --color-good-50: #e8f6ef;
+  --color-good-600: #0b7a4d;
+  --color-good-700: #086240;
+  --color-warn-50: #fdf3e0;
+  --color-warn-700: #8a5200;
+  --color-bad-50: #fdecee;
+  --color-bad-600: #c8283c;
+  --color-bad-700: #a51d30;
+  --color-coral: #ff8d72;
+
+  --shadow-card: 0 1px 2px rgb(11 26 62 / 0.05), 0 6px 20px -10px rgb(11 26 62 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 26 62 / 0.05), 0 18px 36px -16px rgb(11 26 62 / 0.26);
+  --shadow-pop: 0 6px 16px -4px rgb(11 26 62 / 0.14), 0 28px 60px -20px rgb(11 26 62 / 0.38);
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-fade-in: fade-in 220ms var(--ease-soft) both;
+  --animate-pop-in: pop-in 180ms var(--ease-soft) both;
+  --animate-toast-in: toast-in 280ms var(--ease-soft) both;
+  --animate-swap-in: swap-in 260ms var(--ease-soft) both;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
+  @keyframes swap-in {
+    from {
+      opacity: 0;
+      transform: translateX(8px);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+    background: #ffffff;
+    color: var(--color-mist-700);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-ligatures: no-common-ligatures;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy-900);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-electric-200);
+    color: var(--color-navy-900);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-mist-500);
+    opacity: 1;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Type and layout helpers                                             */
+/* ------------------------------------------------------------------ */
+
+@utility type-hero {
+  font-size: clamp(2.375rem, 1.35rem + 3vw, 3.75rem);
+  font-stretch: 114%;
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 1.02;
+}
+
+@utility type-page {
+  font-size: clamp(1.875rem, 1.35rem + 1.9vw, 2.75rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+
+@utility type-section {
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+  font-stretch: 110%;
+  font-weight: 680;
+  letter-spacing: -0.028em;
+  line-height: 1.14;
+}
+
+@utility type-card {
+  font-size: 1.125rem;
+  font-stretch: 104%;
+  font-weight: 640;
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+
+@utility scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Office windows: the light goes on and off                           */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .window-dark {
+    opacity: 0;
+    transition: opacity 420ms ease;
+  }
+
+  .window-shine {
+    opacity: 0;
+  }
+
+  [data-lit='false'] .window-dark {
+    opacity: 0.88;
+  }
+
+  [data-lit='false'] .window-shine {
+    opacity: 0.05;
+  }
+
+  /* Two range inputs share one track in the salary filter. */
+  .dual-range input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+  }
+
+  .dual-range input::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  .dual-range input::-moz-range-track {
+    background: none;
+  }
+
+  .dual-range input::-webkit-slider-thumb {
+    width: 1.625rem;
+    height: 1.625rem;
+    border: 2px solid var(--color-electric-600);
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgb(11 26 62 / 0.2);
+    cursor: grab;
+    pointer-events: auto;
+    appearance: none;
+    transition: box-shadow 150ms ease;
+  }
+
+  .dual-range input::-moz-range-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 2px solid var(--color-electric-600);
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgb(11 26 62 / 0.2);
+    cursor: grab;
+    pointer-events: auto;
+  }
+
+  .dual-range input:focus-visible {
+    outline: none;
+  }
+
+  .dual-range input:focus-visible::-webkit-slider-thumb,
+  .dual-range input::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 6px rgb(20 80 245 / 0.16);
+  }
+
+  .dual-range input:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 6px rgb(20 80 245 / 0.16);
+  }
+
+  .modal-backdrop {
+    animation: fade-in 200ms ease both;
+  }
+
+  .modal-panel {
+    animation: sheet-in 320ms var(--ease-soft) both;
+  }
+
+  .modal[data-closing='true'] {
+    pointer-events: none;
+  }
+
+  .modal[data-closing='true'] .modal-backdrop {
+    animation: fade-out 170ms ease both;
+  }
+
+  .modal[data-closing='true'] .modal-panel {
+    animation: sheet-out 170ms ease-in both;
+  }
+
+  @media (width >= 40rem) {
+    .modal-panel {
+      animation: pop-in 220ms var(--ease-soft) both;
+    }
+
+    .modal[data-closing='true'] .modal-panel {
+      animation: pop-out 150ms ease-in both;
+    }
+  }
+
+  /* The bookmark gives a small bounce when a job is saved. */
+  .save-pop {
+    animation: save-pop 380ms var(--ease-soft);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes save-pop {
+  35% {
+    transform: scale(1.32) translateY(-1px);
+  }
+  65% {
+    transform: scale(0.92);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Page transitions (React <ViewTransition> sets these classes)        */
+/* ------------------------------------------------------------------ */
+
+::view-transition-old(.page-out) {
+  animation: page-out 130ms ease-in both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in 320ms 70ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
